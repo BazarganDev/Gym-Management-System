@@ -18,6 +18,7 @@ import setupAssociations from "./database/associations.js";
 
 // Import Routes
 import membersRoute from "./routes/membersRoute.js";
+import lockersRoute from "./routes/lockersRoute.js";
 
 // Load .env file
 dotenv.config();
@@ -60,6 +61,7 @@ server.get("/health", (req, res) => {
 
 // Routes
 server.use("/api/members", membersRoute);
+server.use("/api/lockers", lockersRoute);
 
 // Start server
 async function startServer() {

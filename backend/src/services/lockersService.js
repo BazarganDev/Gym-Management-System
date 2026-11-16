@@ -39,9 +39,29 @@ async function createLocker(data) {
     return newLocker;
 }
 
+async function editLocker(id, data) {
+    const locker = await Locker.findByPk(id);
+    if (!locker) {
+        return null;
+    }
+    await locker.update(data);
+    return locker;
+}
+
+async function deleteLocker(id) {
+    const locker = await Locker.findByPk(id);
+    if (!locker) {
+        return null;
+    }
+    await locker.destroy();
+    return locker;
+}
+
 export default {
     getAllLockers,
     getLocker,
     checkLockerExists,
     createLocker,
+    editLocker,
+    deleteLocker,
 };

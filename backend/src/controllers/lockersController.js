@@ -5,13 +5,13 @@ async function getAllLockersController(req, res) {
     // TODO: Implement pagination.
     const query = req.query;
     const lockers = await lockersService.getAllLockers(query);
-    res.status(lockers.code || 200).json(lockers);
+    res.status(lockers.code).json(lockers.data);
 }
 
 async function getLockerController(req, res) {
     // TODO: Include its current assignment information, if occupied.
     const locker = await lockersService.getLocker(req.params.id);
-    res.status(200).json(locker);
+    res.status(locker.code).json(locker.data);
 }
 
 async function createLockerController(req, res) {
@@ -73,9 +73,16 @@ async function editLockerController(req, res) {
         res.status(400).json({ message: error.messages[0].message });
         return;
     }
+    if (Object.keys(validatedData).length === 0) {
+        res.status(400).json({
+            message: "At least one field must be provided.",
+        });
+        return;
+    }
     if (validatedData.locker_number) {
         const lockerExists = await lockersService.checkLockerExists(
             validatedData.locker_number,
+            req.params.id,
         );
         if (lockerExists) {
             res.status(409).json({

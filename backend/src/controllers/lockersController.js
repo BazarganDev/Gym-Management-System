@@ -23,7 +23,7 @@ async function createLockerController(req, res) {
             .nonNegative()
             .min(1)
             .max(100),
-        status: vine.enum(["available", "occupied", "maintenance"]),
+        condition: vine.enum(["operational", "maintenance"]).optional(),
     });
     let validatedData = {};
     try {
@@ -63,7 +63,7 @@ async function editLockerController(req, res) {
             .min(1)
             .max(100)
             .optional(),
-        status: vine.enum(["available", "occupied", "maintenance"]).optional(),
+        condition: vine.enum(["operational", "maintenance"]).optional(),
     });
     let validatedData = {};
     try {

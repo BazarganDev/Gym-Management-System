@@ -8,13 +8,13 @@ async function getAllLockers(query) {
         if (!locker) {
             return { code: 404, message: "Locker with this number not found." };
         }
-        return { code: 200, data: [locker] };
+        return { code: 200, data: locker };
     }
-    if (query.status) {
+    if (query.condition) {
         const locker = await Locker.findAll({
-            where: { status: query.status },
+            where: { condition: query.condition },
         });
-        return { code: 200, data: [locker] };
+        return { code: 200, data: locker };
     }
     const lockers = await Locker.findAll();
     return lockers;

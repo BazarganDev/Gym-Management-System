@@ -14,9 +14,10 @@ const Locker = database.define("Locker", {
         allowNull: false,
         unique: true,
     },
-    status: {
-        type: DataTypes.ENUM("available", "occupied", "maintenance"),
+    condition: {
+        type: DataTypes.ENUM("operational", "maintenance"),
         allowNull: false,
+        defaultValue: "operational",
     },
 });
 

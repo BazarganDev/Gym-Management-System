@@ -56,7 +56,7 @@ async function createLockerController(req, res) {
 async function editLockerController(req, res) {
     // TODO: Prevent changing locker properties in ways that conflict with an active assignment.
     const lockerIDExists = await lockersService.getLocker(req.params.id);
-    if (lockerIDExists === null) {
+    if (lockerIDExists.code === 404) {
         res.status(404).json({ message: "No locker with the given ID." });
         return;
     }

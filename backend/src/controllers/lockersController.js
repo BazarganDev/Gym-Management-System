@@ -2,10 +2,16 @@ import lockersService from "../services/lockersService.js";
 import vine from "@vinejs/vine";
 
 async function getAllLockersController(req, res) {
-    // TODO: Implement pagination.
     const query = req.query;
     const lockers = await lockersService.getAllLockers(query);
-    res.status(lockers.code).json(lockers.data);
+    if (lockers.error) {
+        res.status(lockers.code).json(lockers);
+        return;
+    }
+    res.status(lockers.code).json({
+        pagination: lockers.pagination,
+        data: lockers.data,
+    });
 }
 
 async function getLockerController(req, res) {
